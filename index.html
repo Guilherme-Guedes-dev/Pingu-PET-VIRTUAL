@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+    <title>Pingu Virtual – 9 Padrões de Projeto</title>
+    <meta name="claude:search" content="Pet virtual estilo Tamagotchi com um pinguim em estilo flat com contorno preto. O usuário alimenta, brinca, faz dormir, cura e veste chapéu, óculos e cachecol no pinguim. Um painel mostra em tempo real quais padrões de projeto (Singleton, Facade, Observer, Command, Factory, Strategy, Decorator, State e Injeção de Dependência) são usados."/>
+    <link rel="stylesheet" href="css/index.css"/>
+</head>
+<body>
+    <div class="centerContent">
+        <h1>🐧 Pingu – Pet Virtual (9 Padrões de Projeto)</h1>
+        <div class="wrap">
+            <section class="card">
+                <div class="stageBox"><div id="penguinStage" class="stage"></div></div>
+                <p>Estado: <span id="stateBadge" class="badge">-</span></p>
+                <div id="bars" class="bars"></div>
+                <div class="btns">
+                    <select id="foodSelect"></select>
+                    <button id="feedButton" class="buttonStyle">🐟 Alimentar</button>
+                    <button id="playButton" class="buttonStyle">⛷️ Brincar</button>
+                    <button id="sleepButton" class="buttonStyle">💤 Dormir/Acordar</button>
+                    <button id="healButton" class="buttonStyle">💊 Curar</button>
+                    <button id="undoButton" class="buttonStyle undo">↩ Desfazer</button>
+                </div>
+                <div class="btns">
+                    <button id="hatButton" class="buttonStyle">🎩 Chapéu</button>
+                    <button id="glassesButton" class="buttonStyle">🕶️ Óculos</button>
+                    <button id="scarfButton" class="buttonStyle">🧣 Cachecol</button>
+                </div>
+                <div class="btns">
+                    <button id="sickButton" class="buttonStyle">🤒 Forçar doença (teste do Observer)</button>
+                    <button id="killButton" class="buttonStyle">💀 Matar</button>
+                </div>
+            </section>
+            <section class="card">
+                <h2>Padrões em ação</h2>
+                <div id="chips" class="chips"></div>
+                <div id="log" class="log"></div>
+                <ul class="map">
+                    <li><b>Singleton</b> – <code>Penguin.getInstance()</code>: um único pinguim.</li>
+                    <li><b>Facade</b> – <code>PenguinFacade</code>: todos os botões chamam só ela.</li>
+                    <li><b>Observer</b> – <code>PenguinEvent</code>: ao adoecer, o <code>SoundManager</code> toca o choro.</li>
+                    <li><b>Command</b> – <code>FeedCommand, PlayCommand, SleepCommand, HealCommand</code> (com desfazer).</li>
+                    <li><b>Factory</b> – <code>SoundFactory.create()</code> fabrica os sons.</li>
+                    <li><b>Strategy</b> – <code>FishStrategy, ShrimpStrategy, VitaminStrategy</code> (como alimentar).</li>
+                    <li><b>Decorator</b> – <code>HatDecorator, GlassesDecorator, ScarfDecorator</code> mudam a imagem.</li>
+                    <li><b>State</b> – <code>Happy, Sad, Sick, Sleeping, Dead</code>.</li>
+                    <li><b>Injeção de Dependência</b> – tudo é montado e entregue em <code>js/index.js</code>.</li>
+                </ul>
+            </section>
+        </div>
+    </div>
+
+    <!-- Infra -->
+    <script src="js/Assets.js"></script>
+    <script src="js/PenguinEvent.js"></script>
+    <!-- State -->
+    <script src="js/states/PenguinState.js"></script>
+    <script src="js/states/HappyState.js"></script>
+    <script src="js/states/SadState.js"></script>
+    <script src="js/states/SickState.js"></script>
+    <script src="js/states/SleepingState.js"></script>
+    <script src="js/states/DeadState.js"></script>
+    <!-- Strategy -->
+    <script src="js/strategies/FeedStrategy.js"></script>
+    <script src="js/strategies/FishStrategy.js"></script>
+    <script src="js/strategies/ShrimpStrategy.js"></script>
+    <script src="js/strategies/VitaminStrategy.js"></script>
+    <!-- Command -->
+    <script src="js/commands/Command.js"></script>
+    <script src="js/commands/FeedCommand.js"></script>
+    <script src="js/commands/PlayCommand.js"></script>
+    <script src="js/commands/SleepCommand.js"></script>
+    <script src="js/commands/HealCommand.js"></script>
+    <script src="js/commands/CommandHistory.js"></script>
+    <!-- Decorator -->
+    <script src="js/decorators/PenguinAppearance.js"></script>
+    <script src="js/decorators/AppearanceDecorator.js"></script>
+    <script src="js/decorators/HatDecorator.js"></script>
+    <script src="js/decorators/GlassesDecorator.js"></script>
+    <script src="js/decorators/ScarfDecorator.js"></script>
+    <!-- Factory + Observers -->
+    <script src="js/Sound.js"></script>
+    <script src="js/SoundFactory.js"></script>
+    <script src="js/LogManager.js"></script>
+    <script src="js/SoundManager.js"></script>
+    <script src="js/InterfaceManager.js"></script>
+    <!-- Singleton, Facade e montagem (DI) -->
+    <script src="js/Penguin.js"></script>
+    <script src="js/PenguinFacade.js"></script>
+    <script src="js/index.js"></script>
+</body>
+</html>
